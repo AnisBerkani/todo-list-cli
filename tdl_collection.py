@@ -1,9 +1,14 @@
 from errors import TDL_AttributeError, TDL_ObjectNotFoundError, TDL_ObjectDuplicationError, TDL_CollectionFullError
 from task import Task
 from math import inf
+from enum import Enum, auto
+
+class CollectionType(Enum):
+    DEFAULT = auto()
+    CUSTOM = auto()
 
 class Collection:
-    def __init__(self, name: str, collection_type: str = "default") -> None:
+    def __init__(self, name: str, collection_type: CollectionType = CollectionType.DEFAULT) -> None:
         self.name = name
 
         self.data : list[Task] = []
@@ -14,7 +19,7 @@ class Collection:
 
     @property
     def max_length(self):
-        return inf if self._type == "default" else 20
+        return inf if self._type == CollectionType.DEFAULT else 20
 
     @property
     def name(self) -> str:

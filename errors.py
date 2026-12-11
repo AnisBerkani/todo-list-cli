@@ -12,3 +12,6 @@ class TDL_ObjectDuplicationError(BaseAppException):
 
 class TDL_CollectionFullError(BaseAppException):
     """Raised when we call the createTask() function in the Collection class when the class is full."""
+
+class TDL_InvalidInputError(BaseAppException):
+    """Invalid user input error"""
