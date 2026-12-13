@@ -108,10 +108,12 @@ class App:
         new_name = self.get_input()
 
         try:
-            collection = self.data_model._get_collection(target_name)
-            collection.name = new_name
+            self.data_model.rename_collection(target_name, new_name)
 
         except TDL_ObjectNotFoundError as error_feedback:
+            print(f"[Error] {error_feedback}")
+
+        except TDL_ObjectDuplicationError as error_feedback:
             print(f"[Error] {error_feedback}")
 
         except TDL_AttributeError as error_feedback:
@@ -185,12 +187,15 @@ class App:
             task = collection._get_task(task_name)
 
             if new_name:
-                task.name = new_name
+                collection.rename_task(task_name, new_name)
 
             if new_description:
                 task.description = new_description
 
         except TDL_ObjectNotFoundError as error_feedback:
+            print(f"[Error] {error_feedback}")
+
+        except TDL_ObjectDuplicationError as error_feedback:
             print(f"[Error] {error_feedback}")
 
         except TDL_AttributeError as error_feedback:
@@ -221,9 +226,9 @@ class App:
             print(f"[Error] {error_feedback}")
 
 
-#clearing the terminal
-system("cls");
+if __name__ == "__main__":
+    # Clearing the terminal
+    system("cls")
 
-
-app = App()
-app.mainloop()
+    app = App()
+    app.mainloop()
