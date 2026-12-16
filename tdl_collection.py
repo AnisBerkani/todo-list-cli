@@ -35,7 +35,18 @@ class Collection:
                 return task
             
         raise TDL_ObjectNotFoundError(f"Task: {target_name} does not exist.")
-    
+
+    def rename_task(self, target_name: str, new_name: str) -> None:
+        task = self._get_task(target_name)
+        clean_name = new_name.strip()
+
+        if clean_name != task.name and self._task_exists(clean_name):
+            raise TDL_ObjectDuplicationError(
+                f"Task: {clean_name} already exists."
+            )
+
+        task.name = clean_name
+
     def _task_exists(self, name: str) -> bool:
         try:
             _ = self._get_task(name)

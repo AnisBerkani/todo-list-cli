@@ -29,6 +29,17 @@ class TaskList:
         collection = Collection(name)
         self.data.append(collection)
 
+    def rename_collection(self, target_name: str, new_name: str) -> None:
+        collection = self._get_collection(target_name)
+        clean_name = new_name.strip()
+
+        if clean_name != collection.name and self._collection_exists(clean_name):
+            raise TDL_ObjectDuplicationError(
+                f"Collection: {clean_name} already exists."
+            )
+
+        collection.name = clean_name
+
     def delete_collection(self, target_name: str) -> None:
         collection = self._get_collection(target_name)
 
