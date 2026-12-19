@@ -1,7 +1,9 @@
-from errors import TDL_AttributeError, TDL_ObjectNotFoundError, TDL_ObjectDuplicationError, TDL_CollectionFullError
-from task import Task
 from math import inf
 from enum import Enum, auto
+from typing import Literal 
+
+from errors import TDL_AttributeError, TDL_ObjectNotFoundError, TDL_ObjectDuplicationError, TDL_CollectionFullError
+from task import Task
 
 class CollectionType(Enum):
     DEFAULT = auto()
@@ -49,7 +51,7 @@ class Collection:
         except TDL_ObjectNotFoundError:
             return False
 
-    def create_task(self, name: str, description: str) -> None:
+    def create_task(self, name: str, description: str) -> tuple[str, str]:
         if self._task_exists(name):
             raise TDL_ObjectDuplicationError(f"Task: {name} already exists. You are not allowed to duplicate tasks.")
         
@@ -59,13 +61,47 @@ class Collection:
         task = Task(name, description)
         self.data.append(task)
 
-    def delete_task(self, name: str) -> None:
+        return name, self.name
+
+    def delete_task(self, name: str) -> tuple[str, str]:
         target_task = self._get_task(name)
 
         self.data.remove(target_task)
 
+        return name, self.name
+
+    def _rename_task(self, name: str, new_name: str) -> tuple[str, str]:
+        task = self._get_task(name)
+        task.name = new_name
+
+        return name, new_name
+
+    def _update_task_description(self, name: str, new_description: str) -> tuple[str, str]:
+        task = self._get_task(name)
+        task.description = new_description
+
+        return name, new_description
+
+    def update_task_property(self, property: Literal["name", "description"], target_name: str, property_content: str) -> tuple[str, str]:
+        if property == "name":
+            return self._rename_task(target_name, property_content)
+        
+        elif property == "description":
+            return self._update_task_description(target_name, property_content)
+
+    def update_task_status(self, target_name) -> tuple[str, str]:
+        task = self._get_task(target_name)
+
+        task.toggle_status()
+
+        if task.status:
+            return target_name, "done"
+        
+        return target_name, "not done"
+
     def clear_collection(self) -> None:
         self.data.clear()
 
-    def get_data(self) -> list[Task]:
-        return self.data
+    def get_data(self) -> list[str]:
+        data = [task.name for task in self.data]
+        return data

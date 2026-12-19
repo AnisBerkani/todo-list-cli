@@ -22,18 +22,43 @@ class TaskList:
 
         except TDL_ObjectNotFoundError:
             return False
+        
+    def switch_current_collection(self, target_name: str) -> str:
+        collection = self.get_collection(target_name)
+        self.current_collection = collection
 
-    def create_collection(self, name: str) -> None:
+        return target_name
+
+    def create_collection(self, name: str) -> str:
         if self.collection_exists(name):
             raise TDL_ObjectDuplicationError(f"Collection: {name} exists. Please try another name.")
         
         collection = Collection(name, CollectionType.CUSTOM)
         self.data.append(collection)
 
-    def delete_collection(self, target_name: str) -> None:
+        return collection.name
+
+    def delete_collection(self, target_name: str) -> str:
         collection = self.get_collection(target_name)
 
         self.data.remove(collection)
 
-    def get_data(self) -> list[Collection]:
-        return self.data
+        return target_name
+
+    def rename_collection(self, new_name) -> tuple[str, str]:
+        if self.collection_exists(new_name):
+            raise TDL_ObjectDuplicationError("")
+
+        old_name = self.current_collection.name
+
+        self.current_collection.name = new_name
+
+        return old_name, self.current_collection.name
+
+    def clear_collection(self) -> str:
+        self.current_collection.clear_collection()
+        return self.current_collection.name
+
+    def get_data(self) -> list[str]:
+        data = [collection.name for collection in self.data]
+        return data

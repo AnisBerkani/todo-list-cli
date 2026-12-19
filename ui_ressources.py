@@ -5,7 +5,8 @@ class MessageType(Enum):
     SUCCESS = auto()
 
 class ActionCode(Enum):
-    # collection related actions: 
+    # collection related actions:
+    SWITCH_COLLECTION = auto() 
     CREATE_COLLECTION = auto()
     SHOW_COLLECTIONS = auto()
     UPDATE_COLLECTION = auto()
@@ -22,29 +23,37 @@ class ActionCode(Enum):
 
 MESSAGES = {
     MessageType.PROMPT: {
-        ActionCode.CREATE_COLLECTION: ("- Tap the name of the collection you wish to create: ",),
+        ActionCode.SWITCH_COLLECTION: ("- Enter the name of the collection you wish to switch to:",),
+        ActionCode.CREATE_COLLECTION: ("- Enter the name of the collection you wish to create:",),
         ActionCode.SHOW_COLLECTIONS: (),
-        ActionCode.UPDATE_COLLECTION: ("- Tap the name to change the new collection"),
-        ActionCode.DELETE_COLLECTION: (),
+        ActionCode.UPDATE_COLLECTION: ("- Enter the new name of the collection:",),
+        ActionCode.DELETE_COLLECTION: ("- Enter the name of the collection to delete:",),
         ActionCode.CLEAR_COLLECTION: (),
-        ActionCode.CREATE_TASK: (),
+        ActionCode.CREATE_TASK: ("- Enter the name of the task you wish to create:", "- Enter the description of the task you wish to create:"),
         ActionCode.SHOW_TASKS: (),
-        ActionCode.UPDATE_TASK_PROPERTIES: (),
-        ActionCode.UPDATE_TASK_STATUS: (),
-        ActionCode.DELETE_TASK: (),
+        ActionCode.UPDATE_TASK_PROPERTIES: ("- Enter the property you wish to update (name or description):", "- Enter the name of the task you wish to update:", "- Enter the new content of the property you wish to update:"),
+        ActionCode.UPDATE_TASK_STATUS: ("- Enter the name of the task you wish to update:",),
+        ActionCode.DELETE_TASK: ("- Enter the name of the task you wish to delete:",),
         ActionCode.KILL_APP: ()
     },
 
     MessageType.SUCCESS: {
-        ActionCode.CREATE_COLLECTION: ("Collection created succesfully."),
-        ActionCode.SHOW_COLLECTIONS: (),
-        ActionCode.UPDATE_COLLECTION: (),
-        ActionCode.DELETE_COLLECTION: (),
-        ActionCode.CLEAR_COLLECTION: (),
-        ActionCode.CREATE_TASK: (),
-        ActionCode.SHOW_TASKS: (),
-        ActionCode.UPDATE_TASK_PROPERTIES: (),
-        ActionCode.UPDATE_TASK_STATUS: (),
-        ActionCode.DELETE_TASK: (),
+        ActionCode.SWITCH_COLLECTION: "Current collection: {}",
+        ActionCode.CREATE_COLLECTION: "Collection created successfully: {}",
+        ActionCode.SHOW_COLLECTIONS: None,
+        ActionCode.UPDATE_COLLECTION: "Collection [{}] renamed successfully to: {}",
+        ActionCode.DELETE_COLLECTION: "Collection deleted successfully: {}",
+        ActionCode.CLEAR_COLLECTION: "Collection cleared successfully: {}",
+        ActionCode.CREATE_TASK: "Task {} created successfully in collection: {}",
+        ActionCode.SHOW_TASKS: None,
+        ActionCode.UPDATE_TASK_PROPERTIES: "Task {} updated successfully. New content: {}",
+        ActionCode.UPDATE_TASK_STATUS: "Task: {} status updated successfully. New status: {}",
+        ActionCode.DELETE_TASK: "Task deleted successfully: {}",
+        ActionCode.KILL_APP: "Thank you for using our application !"
     }
 }
+
+MESSAGES: dict[MessageType, dict[ActionCode, tuple[str, ...] | str | None]]
+
+def get_tuple_length(message_type: MessageType, action_code: ActionCode):
+    return len(MESSAGES[message_type][action_code])
