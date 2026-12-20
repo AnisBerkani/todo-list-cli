@@ -88,6 +88,9 @@ class Collection:
         
         elif property == "description":
             return self._update_task_description(target_name, property_content)
+        
+        else:
+            raise TDL_AttributeError(f"Property: {property} is not a valid task property. Valid properties are: name, description.")
 
     def update_task_status(self, target_name) -> tuple[str, str]:
         task = self._get_task(target_name)
