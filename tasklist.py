@@ -1,4 +1,4 @@
-from errors import TDL_ObjectNotFoundError, TDL_ObjectDuplicationError
+from errors import TDL_ObjectNotFoundError, TDL_ObjectDuplicationError, TDL_DefaultCollectionError
 from tdl_collection import Collection, CollectionType
 
 
@@ -40,6 +40,9 @@ class TaskList:
 
     def delete_collection(self, target_name: str) -> str:
         collection = self.get_collection(target_name)
+
+        if collection == self._default_collection:
+            raise TDL_DefaultCollectionError("You are not allowed to delete the default collection.")
 
         self.data.remove(collection)
 

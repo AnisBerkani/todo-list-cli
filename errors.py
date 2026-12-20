@@ -18,3 +18,6 @@ class TDL_InvalidInputError(BaseAppException):
 
 class TDL_ActionNotFoundError(BaseAppException):
     """Errors referred to actions that do not exist."""
+
+class TDL_DefaultCollectionError(BaseAppException):
+    """Errors referred to the default collection."""
