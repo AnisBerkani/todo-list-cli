@@ -50,7 +50,10 @@ class TaskList:
 
     def rename_collection(self, new_name) -> tuple[str, str]:
         if self.collection_exists(new_name):
-            raise TDL_ObjectDuplicationError("")
+            raise TDL_ObjectDuplicationError(f"name: <{new_name}> is already used. Please try another one.")
+
+        if self.current_collection == self._default_collection:
+            raise TDL_DefaultCollectionError("you have not the right to rename the default collection.")
 
         old_name = self.current_collection.name
 
